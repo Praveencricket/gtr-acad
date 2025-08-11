@@ -50,7 +50,7 @@ const WhereOurStudentWork = () => {
 
           {/* Right Section */}
 
-          <div className="flex-1 p-12 mt-12 md:mt-0 py-12 rounded-xl w-full bg-cover bg-center" style={{backgroundImage:`url(${worldMapImg})`}} >
+          <div className="flex-1 p-12 mt-12 md:mt-0 py-12 rounded-xl w-full bg-contain md:bg-contain bg-center" style={{backgroundImage:`url(${worldMapImg})`}} >
             <h3 className="text-2xl font-semibold text-gray-700 mb-6 text-center lg:text-left">
               Supporting Enterprises Around the Globe
             </h3>

@@ -6,7 +6,7 @@ import HeroSection from "./components/HeroSection";
 import CoursesSection from "./components/CoursesSection";
 import AlumniSection from "./components/AlumniSection";
 import WhereOurStudentWork from "./components/WhereOurStudentWork";
-import CourseDetails from "./pages/CourseDetails"; 
+import CourseDetails from "./pages/CourseDetails";
 import AllCoursesPage from "./pages/AllCoursesPage";
 import CourseDetail from "./pages/CourseDetail";
 
@@ -28,21 +28,41 @@ function App() {
               <CoursesSection />
               <AlumniSection />
               <WhereOurStudentWork />
-              {/* <GTRAcademyChatbot/> */}
+              <GTRAcademyChatbot />
             </>
           }
         />
 
         {/* Course details page */}
-        <Route path="/courses" element={
-          <>
-          <CourseDetails /> 
-          <WhereOurStudentWork /> 
-          </>
-        }
+        <Route
+          path="/courses"
+          element={
+            <>
+              <CourseDetails />
+              <WhereOurStudentWork />
+              <GTRAcademyChatbot />
+            </>
+          }
         />
-        <Route path="/all-courses" element={<AllCoursesPage />} />
-        <Route path="/courses/:slug" element={<> <CourseDetail /> <WhereOurStudentWork /> </>} />
+        <Route
+          path="/all-courses"
+          element={
+            <>
+              {" "}
+              <AllCoursesPage /> <GTRAcademyChatbot />{" "}
+            </>
+          }
+        />
+
+        <Route
+          path="/courses/:slug"
+          element={
+            <>
+              {" "}
+              <CourseDetail /> <WhereOurStudentWork /> <GTRAcademyChatbot />{" "}
+            </>
+          }
+        />
       </Routes>
     </Router>
   );

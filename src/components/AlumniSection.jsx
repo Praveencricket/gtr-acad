@@ -32,6 +32,24 @@ const testimonials = [
     position: "Solutions Project Manager",
     company: "Philips Healthcare",
   },
+  {
+    quote:
+      "My time in Simplilearn's program was results-oriented. It allowed me to kickstart my journey into data science through hands-on projects and live classes led by industry experts.",
+    name: "Bob J. Smith",
+    image:
+      "https://media.licdn.com/dms/image/v2/D4E03AQG48yIlHCBXoQ/profile-displayphoto-shrink_400_400/profile-displayphoto-shrink_400_400/0/1676044589928?e=2147483647&v=beta&t=ba_XuXz3wY-bS9O5qoDgc7gKwJCTr3HRsFwdhjXJhio",
+    position: "V.I.P. End User Support Specialist",
+    company: "Sony Pictures Entertainment",
+  },
+  {
+    quote:
+      "Simplilearn imparts excellent training. The trainers are domain experts & eager to share their knowledge and experience.",
+    name: "Alice B.",
+    image:
+      "https://assets.datacamp.com/users/avatars/001/189/228/original/timo-grossenbacher-2-small.jpg?1687955298",
+    position: "Solutions Project Manager",
+    company: "Philips Healthcare",
+  },
   
 ];
 
@@ -45,7 +63,7 @@ const AlumniSection = () => {
         {/* Header & Image Swiper */}
         <div className="flex flex-col md:flex-row items-center justify-between gap-8 mb-10">
           {/* Text Content */}
-          <div className="w-full text-center md:w-1/2 md:text-start order-1 md:order-2 mt-4 md:mt-8">
+          <div className="w-full text-center md:w-1/2 md:text-start order-1 md:order-2 mt-4 md:mt-0">
             <p className="text-xl font-medium">Hear It</p>
             <p className="text-3xl font-semibold text-blue-800">
               from our Alumni
@@ -95,7 +113,7 @@ const AlumniSection = () => {
             >
               {images.map((src, index) => (
                 <SwiperSlide key={index}>
-                  <div className="w-full aspect-[9/16] overflow-hidden rounded-xl shadow-md">
+                  <div className="w-full aspect-[10/16] overflow-hidden rounded-xl shadow-md">
                     <img
                       src={src}
                       alt={`Image ${index + 1}`}
@@ -135,10 +153,8 @@ const AlumniSection = () => {
           </div>
 
           <Swiper
-            modules={[Autoplay]}
             pagination={{ clickable: true }}
-            autoplay={{ delay: 3000 }}
-            speed={1500}
+            speed={1000}
             spaceBetween={30}
             loop
             breakpoints={{
@@ -153,7 +169,7 @@ const AlumniSection = () => {
           >
             {testimonials.map((item, i) => (
               <SwiperSlide key={i}>
-                <div className="flex flex-col justify-between h-[20rem] md:h-[14rem] border shadow-md border-b-4 border-b-blue-600 p-6 rounded-md bg-white">
+                <div className="flex flex-col justify-between h-[20rem] sm:h-[14rem] border shadow-md border-b-4 border-b-blue-600 p-6 rounded-md bg-white">
                   <p className="text-gray-700 italic mb-4">"{item.quote}"</p>
                   <div className="flex items-center gap-4 mt-auto pt-4">
                     <img

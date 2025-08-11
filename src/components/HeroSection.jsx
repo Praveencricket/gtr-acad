@@ -39,10 +39,10 @@ const HeroSection = () => {
         <div className="absolute inset-0 -z-10">
           <Swiper
             modules={[Autoplay]}
-            autoplay={{ delay: 3000, disableOnInteraction: false }}
+            autoplay={{ delay: 3000, disableOnInteraction: false}} 
             speed={1000}
             loop
-            onSwiper={setSwiperRef} // capture swiper instance
+            onSwiper={setSwiperRef} 
             className="w-full h-full"
           >
             {images.map((image, index) => (
@@ -67,7 +67,7 @@ const HeroSection = () => {
         </div>
         <div className="grid md:grid-cols-2 gap-10 items-center">
           {/* Form */}
-          <div className="bg-white bg-opacity-90 p-8 rounded-lg shadow-xl w-full max-w-md">
+          <div className="bg-white bg-opacity-80 p-8 rounded-lg shadow-xl w-full max-w-md">
             <form className="space-y-4">
               <input
                 type="text"

@@ -5,6 +5,9 @@ import courseCategories from "../data/courseCategories";
 import ModulesAccordion from "../components/ModulesAccordion";
 import couseImg1 from "../assets/course-img1.png";
 
+import PhoneInput from "react-phone-input-2";
+import "react-phone-input-2/lib/style.css";
+
 import hpLogo from "../assets/hp.jpg";
 import pwcLogo from "../assets/pwc.webp";
 import samsungLogo from "../assets/samsung.jpg";
@@ -56,122 +59,182 @@ const CourseDetail = () => {
   return (
     <div className=" text-gray-800">
       {/* Header */}
-      <div className="bg-blue-950 p-16">
-        <div className="max-w-[1360px] bg-white rounded-2xl mx-auto px-6 py-6 flex flex-col lg:flex-row justify-around gap-8 items-center">
+
+      <div className="bg-blue-950 px-4 py-12">
+        <div className="max-w-[1360px] bg-white rounded-2xl mx-auto px-6 py-8 flex flex-col lg:flex-row items-center gap-10">
           {/* Text Block */}
-          <div className="space-y-6 text-center lg:text-left">
-            <h1 className="text-4xl md:text-4xl font-bold text-gray-800">
+          <div className="flex-1 space-y-6 text-center lg:text-left order-1 lg:order-none">
+            <h1 className="text-3xl md:text-4xl font-bold text-gray-800">
               {course.name}
             </h1>
-            <p className="text-gray-600 text-xl md:text-lg">
+
+            {/* Mobile Image */}
+            <div className="block md:hidden">
+              <img
+                src={couseImg1}
+                alt="Course"
+                className="w-full max-w-[400px] mx-auto h-auto rounded-xl"
+              />
+            </div>
+
+            <p className="text-gray-600 text-base md:text-lg">
               {course.description}
             </p>
-            <div className="flex flex-wrap justify-center lg:justify-start gap-4 text-xl font-medium">
+
+            <div className="flex flex-wrap justify-center lg:justify-start gap-4 text-base md:text-xl font-medium">
               <span>⭐ {course.rating}</span>
               <span>{course.hours} hrs of content</span>
-              <a href="#" download className="text-blue-400 underline">
-                Download Brochure
-              </a>
             </div>
-            <div className="flex gap-8 items-center">
-              <button className="w-full sm:w-auto px-6 py-3 bg-blue-600 text-white rounded-lg shadow hover:bg-blue-700">
+
+            {/* Price */}
+            <div className="text-center lg:text-left">
+              <span className="text-2xl font-bold text-blue-800">
+                ₹{course.price.toLocaleString()}
+              </span>
+              <span className="text-sm text-gray-400 line-through ml-2">
+                ₹{course.oldPrice.toLocaleString()}
+              </span>
+            </div>
+
+            <div className="pt-0 flex gap-4">
+              <button className="w-1/2 sm:w-[12rem] px-6 py-3 bg-blue-600 text-white rounded-lg shadow hover:bg-blue-700 hover:scale-[1.03] transition smooth">
                 Enroll Now
               </button>
-              <div className="">
-                <span className="text-xl font-bold text-blue-800">
-                  ₹{course.price.toLocaleString()}
-                </span>
-                <span className="text-sm text-gray-400 line-through ml-2">
-                  ₹{course.oldPrice.toLocaleString()}
-                </span>
-              </div>
+
+              <button className="w-1/2 sm:w-[12rem] px-6 py-3 bg-blue-600 text-white rounded-lg shadow hover:bg-blue-700 hover:scale-[1.03] transition smooth">
+                Download Brochure
+              </button>
             </div>
           </div>
 
-          {/* Image */}
-          <div className="flex justify-center">
+          {/* Desktop Image */}
+          <div className="flex-1 justify-center hidden lg:flex">
             <img
               src={couseImg1}
               alt="Course"
-              className="w-full max-w-[36rem] h-auto rounded-xl"
+              className="w-full max-w-[600px] h-auto rounded-xl"
             />
           </div>
         </div>
       </div>
-      {/* What You'll Learn Section */}
-      <section className="max-w-[1360px] mx-auto py-12">
-        <div className="flex justify-around">
-          <div className="w-full">
-            <h2 className="text-2xl text-start font-semibold mb-4 text-blue-900">
-              What you'll learn
-            </h2>
-
-            <ModulesAccordion modules={course.modulesData} />
+      <div className="bg-[#ded8d3] w-full h-auto sm:h-[6rem] flex items-center">
+        <div className="max-w-[1360px] mx-auto flex flex-col sm:flex-row gap-[6.5rem]">
+          <div>
+            <input
+              type="text"
+              placeholder="Full Name"
+              className="w-[18rem] px-4 py-2 border border-gray-300 rounded-[2rem] focus:outline-none"
+            />
           </div>
 
-          {/* Right - Promo Box */}
-          <div className=" mt-8">
-            <div className="bg-gradient-to-br from-blue-800 to-blue-950 text-white p-6 rounded-2xl shadow-md space-y-4 text-start">
-              <h3 className="text-xl font-semibold uppercase">
-                Online Training
-              </h3>
-              <h2 className="text-3xl font-extrabold">{course.name}</h2>
-              <p className="uppercase">
-                Transition to it | Upskill <br />
-                Yourself | Secure Your Future
-              </p>
-              <p className="bg-gradient-to-b from-gray-200 to-gray-400 text-blue-800 inline-block px-4 py-1 font-semibold rounded-lg text-xl">
-                100% Placement Assistance
-              </p>
-              <ul className="text-md space-y-2 pt-2 list-disc ml-4">
-                <li> EMI Option Available</li>
-                <li> Personalized Coaching</li>
-                <li> 24 Hours Mentor Support</li>
-                <li> Get Certificate</li>
-              </ul>
-            </div>
+          <div>
+            <PhoneInput
+              country={"in"}
+              enableSearch={true}
+              containerStyle={{ width: "100%" }}
+              inputStyle={{
+                width: "18rem",
+                padding: "1.2rem 2.8rem",
+                border: "0px solid #d1d5db",
+                borderRadius: "2rem",
+              }}
+              buttonStyle={{
+                backgroundColor: "white",
+                borderRight: "0.8px solid #d1d5db",
+                borderRadius: "2rem 0 0 2rem",
+              }}
+              inputProps={{
+                name: "phone",
+                required: true,
+                autoFocus: false,
+              }}
+            />
+          </div>
+
+          <div>
+            <input
+              type="email"
+              placeholder="Email"
+              className="w-[18rem] px-4 py-2 border border-gray-300 rounded-[2rem] focus:outline-none"
+            />
+          </div>
+          <div className="flex justify-between">
+            <button
+              type="submit"
+              className=" w-[12rem] bg-gradient-to-b from-blue-600 to-blue-800 text-white px-4 py-2 rounded-[2rem] shadow hover:shadow-xl"
+            >
+              Book a Free Demo
+            </button>
           </div>
         </div>
+      </div>
 
-        <section className="mt-8 px-4">
-          <div className="max-w-[1360px] bg-white mx-auto py-6 px-6 mb-12 rounded-2xl shadow-md flex justify-between">
-            <div>
-              <h3 className="text-xl font-bold mb-4 text-center md:text-left">
-                We are <br />
-                widely accredited
-              </h3>
-            </div>
+      <section className="max-w-[1360px] mx-auto px-4 py-12 flex flex-col md:flex-row justify-between gap-12">
+        <div className="w-full lg:w-3/4">
+          <h2 className="text-2xl font-semibold mb-4 text-blue-900">
+            What you'll learn
+          </h2>
+          <ModulesAccordion modules={course.modulesData} />
+        </div>
 
-            <div className="flex justify-center md:justify-start items-center gap-36 mr-12">
-              {company.map((compan) => (
-                <img
-                  key={compan.name}
-                  src={compan.logo}
-                  alt={compan.name}
-                  className="h-12 w-auto object-contain bg-white"
-                />
-              ))}
-            </div>
+        <div className="w-full lg:w-1/4">
+          <div className="bg-gradient-to-br from-blue-800 to-blue-950 text-white p-6 rounded-2xl shadow-md space-y-4">
+            <h3 className="text-xl font-semibold uppercase">Online Training</h3>
+            <h2 className="text-2xl md:text-3xl font-extrabold">
+              {course.name}
+            </h2>
+            <p className="uppercase">
+              Transition to IT | Upskill <br />
+              Yourself | Secure Your Future
+            </p>
+            <p className="bg-gradient-to-b from-gray-200 to-gray-400 text-blue-800 inline-block px-4 py-1 font-semibold rounded-lg text-lg">
+              100% Placement Assistance
+            </p>
+            <ul className="text-sm md:text-base space-y-2 pt-2 list-disc ml-4">
+              <li>EMI Option Available</li>
+              <li>Personalized Coaching</li>
+              <li>24 Hours Mentor Support</li>
+              <li>Get Certificate</li>
+            </ul>
           </div>
-        </section>
+        </div>
       </section>
 
-      <section className="bg-blue-950 w-full h-[650px]">
-        <div className="max-w-[1360px] items-center mx-auto">
-          <h1 className="font-bold text-center text-3xl text-white p-6">
+      <section className="mt-8 px-4">
+        <div className="max-w-[1360px] bg-white mx-auto py-6 px-4 sm:px-6 mb-12 rounded-2xl shadow-md flex flex-col md:flex-row justify-between items-center gap-6 md:gap-0">
+          <div className="w-full md:w-auto text-center md:text-left">
+            <h3 className="text-xl font-bold mb-4">
+              We are <br className="hidden md:block" />
+              widely accredited
+            </h3>
+          </div>
+
+          <div className="flex flex-wrap justify-center md:justify-between items-center gap-6 md:gap-36">
+            {company.map((compan) => (
+              <img
+                key={compan.name}
+                src={compan.logo}
+                alt={compan.name}
+                className="h-10 w-auto object-contain"
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-blue-950 w-full py-12 px-4">
+        <div className="max-w-[1360px] mx-auto">
+          <h1 className="font-bold text-center text-2xl sm:text-3xl text-white mb-4">
             Student Video Testimonial
           </h1>
 
-          <div>
-            <h2 className="text-gray-50 text-center text-xl">
-              Watch heartfelt testimonials from our students, sharing their
-              firsthand <br />
-              experiences and success stories about their transformative
-              journeys at our institution.
-            </h2>
-          </div>
+          <p className="text-gray-100 text-center text-base sm:text-lg max-w-3xl mx-auto">
+            Watch heartfelt testimonials from our students, sharing their
+            firsthand experiences and success stories about their transformative
+            journeys at our institution.
+          </p>
 
-          <div className="w-full max-w-4xl mt-12 mx-auto">
+          <div className="w-full max-w-5xl mt-10 mx-auto">
             <Swiper
               modules={[Pagination, Navigation, Autoplay]}
               navigation
@@ -183,16 +246,22 @@ const CourseDetail = () => {
               slidesPerView={1}
               breakpoints={{
                 640: {
+                  slidesPerView: 2,
+                },
+                768: {
+                  slidesPerView: 3,
+                },
+                1024: {
                   slidesPerView: 4,
                 },
               }}
             >
               {images.map((src, index) => (
                 <SwiperSlide key={index}>
-                  <div className="w-full aspect-[9/16] overflow-hidden rounded-xl shadow">
+                  <div className="w-full aspect-[9/16] overflow-hidden rounded-xl shadow-lg">
                     <img
                       src={src}
-                      alt={`Image ${index + 1}`}
+                      alt={`Testimonial ${index + 1}`}
                       className="w-full h-full object-cover"
                     />
                   </div>

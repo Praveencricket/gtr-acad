@@ -7,18 +7,54 @@ import { IoSearch } from "react-icons/io5";
 import logo from "../assets/GTR-Orginal-logo-.webp";
 import courseCategories from "../data/courseCategories";
 
+import { IoIosArrowUp } from "react-icons/io";
+
 const Navbar = () => {
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    const toggleVisibility = () => {
+      if (window.scrollY > 300) {
+        setIsVisible(true);
+      } else {
+        setIsVisible(false);
+      }
+    };
+
+    window.addEventListener("scroll", toggleVisibility);
+    return () => window.removeEventListener("scroll", toggleVisibility);
+  }, []);
+
+  const scrollToTop = () => {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
+  };
+
   const location = useLocation();
-  useEffect(()=>{
-    window.scrollTo(0,0);
-  },[location.pathname]);
-  
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [location.pathname]);
 
   const [isOpen, setIsOpen] = useState(false);
   const toggleMenu = () => setIsOpen(!isOpen);
 
   return (
     <header className="sticky top-0 z-50 bg-[#182261] text-white shadow-md">
+
+
+            <button
+              onClick={scrollToTop}
+              className={`fixed bottom-6 left-1/2 p-3 rounded-xl bg-gray-400 text-white shadow-lg transition-all duration-300 hover:bg-gray-700 ${
+                isVisible ? "opacity-100" : "opacity-0 pointer-events-none"
+              }`}
+            >
+              <IoIosArrowUp />
+            </button>
+
+
+
       <div className="flex flex-wrap items-center justify-evenly px-6 py-4">
         <Link to="/" className="flex items-center">
           <img src={logo} alt="Logo" className="h-12" />
@@ -27,13 +63,12 @@ const Navbar = () => {
         <nav className="hidden lg:flex items-center gap-8">
           <div className="relative group">
             <Link to="/all-courses">
-              <button className="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded">
+              <button className="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-[2rem]">
                 All Courses
               </button>
             </Link>
 
-            <div className="fixed left-0 w-full bg-white text-black p-10 z-50 overflow-y-auto hidden group-hover:grid grid-cols-1 md:grid-cols-5 gap-8 shadow-2xl transition duration-50 ease-in-out">
-
+            <div className="fixed left-0 w-full bg-white text-black p-10 z-50 overflow-y-auto hidden group-hover:grid grid-cols-1 md:grid-cols-5 gap-8 shadow-2xl rounded-[2rem] transition smooth">
               {courseCategories.map((category, idx) => (
                 <div key={idx}>
                   <h3 className="font-semibold text-blue-800 mb-4 uppercase text-xl">
@@ -54,14 +89,13 @@ const Navbar = () => {
                 </div>
               ))}
             </div>
-
           </div>
 
-          <div className="flex border border-gray-300 rounded overflow-hidden">
+          <div className="flex border border-gray-300 rounded-[2rem] overflow-hidden">
             <input
               type="text"
               placeholder="What do you want to learn?"
-              className="px-3 py-2 text-black focus:outline-none"
+              className="px-3 py-2 text-black focus:outline-none w-[16rem]"
             />
             <button className="bg-white px-3 text-gray-500 hover:text-blue-800">
               <IoSearch />
@@ -70,10 +104,18 @@ const Navbar = () => {
         </nav>
 
         <div className="hidden lg:flex space-x-6">
-          <Link to="/" className="hover:underline">Home</Link>
-          <a href="#" className="hover:underline">About</a>
-          <a href="#" className="hover:underline">FAQs</a>
-          <a href="#" className="hover:underline">Contact Us</a>
+          <Link to="/" className="hover:underline hover:text-yellow-400">
+            Home
+          </Link>
+          <a href="#" className="hover:underline">
+            About
+          </a>
+          <a href="#" className="hover:underline">
+            FAQs
+          </a>
+          <a href="#" className="hover:underline">
+            Contact Us
+          </a>
         </div>
 
         <div className="lg:hidden">
@@ -85,7 +127,10 @@ const Navbar = () => {
 
       {isOpen && (
         <div className="lg:hidden flex flex-col px-6 pb-4 space-y-3 bg-[#1e2a6d]">
-          <Link to="/all-courses" className="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded">
+          <Link
+            to="/all-courses"
+            className="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded"
+          >
             All Courses
           </Link>
 
@@ -100,10 +145,18 @@ const Navbar = () => {
             </button>
           </div>
 
-          <Link to="/" className="hover:underline">Home</Link>
-          <a href="#" className="hover:underline">About</a>
-          <a href="#" className="hover:underline">FAQs</a>
-          <a href="#" className="hover:underline">Contact Us</a>
+          <Link to="/" className="hover:underline">
+            Home
+          </Link>
+          <a href="#" className="hover:underline">
+            About
+          </a>
+          <a href="#" className="hover:underline">
+            FAQs
+          </a>
+          <a href="#" className="hover:underline">
+            Contact Us
+          </a>
         </div>
       )}
     </header>

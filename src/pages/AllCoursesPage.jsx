@@ -29,7 +29,7 @@ const AllCoursesPage = () => {
                         alt={course.name}
                         className="rounded-md h-48 w-full object-cover"
                       />
-                      <span className="absolute top-2 right-2 bg-orange-500 text-white text-xs font-semibold px-2 py-1 rounded">
+                      <span className="absolute top-2 right-2 bg-red-600 text-white text-xs font-semibold px-2 py-1 rounded-xl">
                         50% OFF
                       </span>
                     </div>
@@ -69,7 +69,7 @@ const AllCoursesPage = () => {
 
                       <Link
                         to={`/courses/${course.slug}`}
-                        className="mt-4 block bg-blue-600 text-white text-center rounded py-2 hover:bg-blue-700"
+                        className="mt-4 block bg-blue-600 text-white text-center rounded-xl py-2 hover:bg-red-500"
                       >
                         View Details
                       </Link>

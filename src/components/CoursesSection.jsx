@@ -37,7 +37,7 @@ const CoursesSection = () => {
             <span className="text-normal text-blue-600">100+</span> courses
             available for you
           </p>
-          <div className="mt-4 flex border border-gray-300 rounded overflow-hidden shadow-sm">
+          <div className="mt-4 flex border border-gray-300 rounded-[2rem] overflow-hidden shadow-sm">
             <button className="bg-white px-3 text-gray-500">
               <IoSearch />
             </button>
@@ -61,7 +61,7 @@ const CoursesSection = () => {
               <button
                 key={cat}
                 onClick={() => setActive(cat)}
-                className={`px-4 py-2 mb-8 md:mb-2 gap-6 rounded border transition border border-black mr-6 ${
+                className={`px-4 py-2 mb-4 md:mb-2 gap-6 rounded-[2rem] border transition border border-black mr-6 ${
                   active === cat
                     ? "bg-blue-600 text-white font-semibold "
                     : "bg-white text-gray-800 hover:bg-blue-100 "

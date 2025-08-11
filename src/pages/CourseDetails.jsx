@@ -179,9 +179,14 @@ export default function CourseDetails() {
           {/* Right - Promo Box */}
           <div className=" mt-8">
             <div className="bg-gradient-to-br from-blue-800 to-blue-950 text-white p-6 rounded-2xl shadow-md space-y-4 text-start">
-              <h3 className="text-xl font-semibold uppercase">Online Training</h3>
+              <h3 className="text-xl font-semibold uppercase">
+                Online Training
+              </h3>
               <h2 className="text-3xl font-extrabold">Generative AI</h2>
-              <p className="uppercase">Transition to it | Upskill <br/>Yourself | Secure Your Future</p>
+              <p className="uppercase">
+                Transition to it | Upskill <br />
+                Yourself | Secure Your Future
+              </p>
               <p className="bg-gradient-to-b from-gray-200 to-white-400 text-blue-800 inline-block px-4 py-1 font-semibold rounded-lg text-xl">
                 100% Placement Assistance
               </p>
@@ -195,24 +200,23 @@ export default function CourseDetails() {
           </div>
         </div>
       </section>
-      
 
       <section className="mt-8 px-4">
-        <div className="max-w-[1360px] bg-white mx-auto py-6 px-6 mb-12 rounded-2xl shadow-md flex justify-between">
-          <div>
-            <h3 className="text-xl font-bold mb-4 text-center md:text-left">
-              We are <br />
+        <div className="max-w-[1360px] bg-white mx-auto py-6 px-4 sm:px-6 mb-12 rounded-2xl shadow-md flex flex-col md:flex-row justify-between items-center gap-6 md:gap-0">
+          <div className="w-full md:w-auto text-center md:text-left">
+            <h3 className="text-xl font-bold mb-4">
+              We are <br className="hidden md:block" />
               widely accredited
             </h3>
           </div>
 
-          <div className="flex justify-center md:justify-start items-center gap-36 mr-12">
+          <div className="flex flex-wrap justify-center md:justify-start items-center gap-6 md:gap-12">
             {company.map((compan) => (
               <img
                 key={compan.name}
                 src={compan.logo}
                 alt={compan.name}
-                className="h-12 w-auto object-contain bg-white"
+                className="h-10 w-auto object-contain"
               />
             ))}
           </div>
